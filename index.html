@@ -1,1114 +1,459 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nitish Gupta | SAP FICO Consultant</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="shortcut icon" href="/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="683dc0ac-2340-4af0-893f-f1beb8cf71ed"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #FAF7F2;
-      --bg-secondary: #F3EDE4;
-      --bg-tertiary: #EBE4D8;
-      --fg: #2D2A26;
-      --fg-secondary: #4A4640;
-      --muted: #7A746A;
-      --accent: #6B8E6B;
-      --accent-light: #8FB08F;
-      --accent-dark: #4A6B4A;
-      --card: #FFFFFF;
-      --border: #E5DFD4;
-      --shadow: rgba(45, 42, 38, 0.08);
-      --status-bg: #2D2A26;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name – Portfolio</title>
+<meta name="description" content="Portfolio of Your Name: projects, skills, experience and contact details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#14182B; --muted:#5A6180; --line:#DCE1EE;
+  --accent:#2B4EFF; --accent-ink:#FFFFFF; --soft:#E4E9FB;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"DM Sans","Segoe UI",system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0F1220; --surface:#181C30; --ink:#EEF0F8; --muted:#9AA1C0; --line:#2A3050;
+  --accent:#8DA2FF; --accent-ink:#0F1220; --soft:#1F2540;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px;transition:background .3s,color .3s}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:12px}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:40px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:6px;z-index:100}
+.skip:focus{left:8px}
 
-    * {
-      box-sizing: border-box;
-    }
+/* Progress + nav */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--head);font-weight:800;font-size:1.25rem;text-decoration:none}
+.links{display:flex;gap:28px;list-style:none;align-items:center}
+.links a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem;padding:4px 0;border-bottom:2px solid transparent}
+.links a:hover,.links a.active{color:var(--ink);border-bottom-color:var(--accent)}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--ink);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.05rem;display:grid;place-items:center}
+.icon-btn:hover{background:var(--soft)}
+#menuBtn{display:none}
 
-    body {
-      font-family: 'Source Sans 3', sans-serif;
-      background-color: var(--bg);
-      color: var(--fg);
-      line-height: 1.6;
-      padding-top: 40px; /* Space for status banner */
-      transition: padding-top 0.3s ease;
-    }
+/* Hero */
+.hero{padding:120px 0 96px;min-height:80vh;display:flex;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:.9rem;color:var(--muted);margin-bottom:28px}
+.dot{width:9px;height:9px;border-radius:50%;background:#22A06B;box-shadow:0 0 0 0 rgba(34,160,107,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(34,160,107,0)}100%{box-shadow:0 0 0 0 rgba(34,160,107,0)}}
+.hero h1{font-size:clamp(3rem,10vw,7rem);font-weight:800;max-width:12ch}
+.role{font-family:var(--head);font-size:clamp(1.3rem,3vw,2rem);color:var(--accent);margin:20px 0 16px;min-height:2.4rem}
+.cursor{display:inline-block;width:3px;height:1em;background:var(--accent);margin-left:3px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.intro{color:var(--muted);max-width:52ch;margin-bottom:32px;font-size:1.1rem}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--accent);cursor:pointer;font:inherit;font-weight:700;transition:transform .15s}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{transform:translateY(-2px)}
 
-    body.banner-closed {
-      padding-top: 0;
-    }
+/* About */
+.about{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:start}
+.avatar{width:260px;aspect-ratio:1;border-radius:24px;background:linear-gradient(135deg,var(--accent),var(--soft));display:grid;place-items:center;font-family:var(--head);font-size:5rem;font-weight:800;color:var(--accent-ink)}
+.about p{margin-bottom:16px;max-width:62ch}
+.stats{display:flex;gap:36px;margin-top:28px;flex-wrap:wrap}
+.stats b{display:block;font-family:var(--head);font-size:2.2rem;line-height:1}
+.stats span{color:var(--muted);font-size:.9rem}
 
-    .font-display {
-      font-family: 'Fraunces', serif;
-    }
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px 48px}
+.skill-top{display:flex;justify-content:space-between;font-weight:500;margin-bottom:6px}
+.bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width 1.1s ease}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.tag{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 14px;font-size:.9rem}
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
+/* Projects */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.chip{background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:8px 18px;border-radius:99px;cursor:pointer;font:inherit;font-size:.95rem}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-align:left;cursor:pointer;font:inherit;color:inherit;padding:0;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.thumb{height:160px;display:grid;place-items:center;font-family:var(--head);font-size:2.6rem;font-weight:800;color:#fff}
+.card-body{padding:20px 22px 24px}
+.card h3{font-size:1.3rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.95rem}
+.card .tags{margin-top:14px;gap:6px}
+.card .tag{font-size:.8rem;padding:2px 10px;background:var(--soft);border:0}
+.hidden{display:none!important}
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+/* Modal */
+dialog{margin:auto;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);max-width:560px;width:calc(100% - 32px);padding:0}
+dialog::backdrop{background:rgba(10,12,25,.6)}
+.modal-body{padding:32px}
+.modal-body h3{font-size:1.8rem;margin-bottom:10px}
+.modal-body p{color:var(--muted);margin-bottom:16px}
+.modal-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
 
-    @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-      .animate-float, .animate-pulse-slow {
-        animation: none;
-      }
-    }
+/* Timeline */
+.timeline{border-left:2px solid var(--line);margin-left:8px}
+.job{position:relative;padding:0 0 40px 32px}
+.job::before{content:"";position:absolute;left:-8px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.job time{color:var(--muted);font-size:.9rem}
+.job h3{font-size:1.3rem;margin:2px 0 6px}
+.job p{color:var(--muted);max-width:62ch}
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0) rotate(-2deg); }
-      50% { transform: translateY(-10px) rotate(-2deg); }
-    }
+/* Testimonials */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+blockquote{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+blockquote footer{margin-top:14px;font-weight:700;font-size:.95rem}
+blockquote footer span{display:block;color:var(--muted);font-weight:400}
 
-    .animate-float {
-      animation: float 6s ease-in-out infinite;
-    }
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
+.contact ul{list-style:none;margin-top:24px}
+.contact li{margin-bottom:12px}
+.contact li a{color:var(--accent)}
+form{display:grid;gap:18px}
+label{font-weight:500;font-size:.95rem;display:grid;gap:6px}
+input,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+textarea{min-height:140px;resize:vertical}
+.err{color:#D1344B;font-size:.85rem;min-height:1.1em}
+#formMsg{font-weight:500}
 
-    .stagger-1 { transition-delay: 0.1s; }
-    .stagger-2 { transition-delay: 0.2s; }
-    .stagger-3 { transition-delay: 0.3s; }
-    .stagger-4 { transition-delay: 0.4s; }
+footer.site{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.9rem}
+footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#toTop{position:fixed;right:20px;bottom:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toTop.show{opacity:1;pointer-events:auto}
 
-    a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
+/* Reveal on scroll (one subtle effect) */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
 
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: var(--bg-secondary);
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: 4px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--muted);
-    }
-
-    .bg-pattern {
-      background-image: 
-        radial-gradient(circle at 20% 80%, var(--accent-light) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, var(--accent-light) 0%, transparent 50%);
-      opacity: 0.15;
-    }
-
-    .card-hover {
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .card-hover:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 40px var(--shadow);
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: white;
-      transition: all 0.3s ease;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(107, 142, 107, 0.3);
-    }
-
-    .btn-secondary {
-      background-color: transparent;
-      color: var(--fg);
-      border: 1.5px solid var(--border);
-      transition: all 0.3s ease;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent-dark);
-    }
-
-    .grain::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-      opacity: 0.03;
-      pointer-events: none;
-    }
-
-    .cert-badge {
-      transition: all 0.3s ease;
-    }
-
-    .cert-badge:hover {
-      transform: scale(1.02);
-    }
-
-    .timeline-dot {
-      transition: all 0.3s ease;
-    }
-
-    .timeline-item:hover .timeline-dot {
-      background-color: var(--accent);
-      transform: scale(1.3);
-    }
-
-    /* Status Banner */
-    .status-banner {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      background: var(--status-bg);
-      color: white;
-      padding: 10px 16px;
-      font-size: 13px;
-      transition: transform 0.3s ease, opacity 0.3s ease;
-    }
-
-    .status-banner.hidden {
-      transform: translateY(-100%);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background: #FBBF24;
-      border-radius: 50%;
-      animation: pulse-dot 2s infinite;
-      flex-shrink: 0;
-    }
-
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.7; transform: scale(1.2); }
-    }
-
-    /* Adjust header for status banner */
-    header {
-      top: 40px !important;
-      transition: top 0.3s ease;
-    }
-
-    body.banner-closed header {
-      top: 0 !important;
-    }
-    
-    /* Mobile Filter Wrap Fix */
-    .filter-container {
-        flex-wrap: wrap;
-    }
-    
-    /* Skill Dots */
-    .skill-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--border);
-    }
-    .skill-dot.active {
-        background: var(--accent);
-    }
-  </style>
+@media (max-width:760px){
+  #menuBtn{display:grid}
+  .links{position:absolute;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:20px 24px;gap:18px;display:none;align-items:flex-start}
+  .links.open{display:flex}
+  .about,.contact{grid-template-columns:1fr}
+  .avatar{width:180px;font-size:3.5rem}
+  section{padding:72px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
-<body class="min-h-screen relative grain">
-  
-  <!-- Status Banner -->
-  <div id="status-banner" class="status-banner">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="status-dot"></div>
-        <span style="color: #FBBF24; font-weight: 500;" class="hidden sm:inline">PwC India</span>
-        <span style="color: #FBBF24; font-weight: 500;" class="sm:hidden">PwC India</span>
-        <span style="color: rgba(255,255,255,0.4); display: none sm:inline">|</span>
-        <span style="color: rgba(255,255,255,0.8);" class="truncate text-xs sm:text-sm"></span>
-      </div>
-      <button id="close-banner" class="ml-2 p-1 hover:bg-white/10 rounded transition-colors flex-shrink-0" aria-label="Close notification">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M18 6L6 18M6 6l12 12"/>
-        </svg>
-      </button>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="logo" href="#home">YN.</a>
+    <ul class="links" id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div style="display:flex;gap:10px">
+      <button class="icon-btn" id="themeBtn" aria-label="Switch to dark theme">🌙</button>
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="status"><span class="dot"></span> Available for freelance work</div>
+    <h1>Your Name</h1>
+    <div class="role" aria-live="off"><span id="typed"></span><span class="cursor" aria-hidden="true"></span></div>
+    <p class="intro">I design and build fast, accessible websites and apps for people who care about the details. Based in Kolkata, working with teams worldwide.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See my work</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+      <a class="btn ghost" href="resume.pdf" download>Download résumé</a>
     </div>
   </div>
+</section>
 
-  <div class="fixed inset-0 bg-pattern pointer-events-none"></div>
-  
-  <!-- Header -->
-  <header class="fixed top-0 left-0 right-0 z-50 bg-[var(--bg)]/90 backdrop-blur-md border-b border-[var(--border)]">
-    <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="https://nitishgupta.in/" class="font-display text-xl font-medium tracking-tight" style="color: var(--fg);">
-        Nitish Gupta
-      </a>
-      
-      <div class="hidden md:flex items-center gap-8">
-        <a href="#expertise" class="text-sm font-medium hover:text-[var(--accent)] transition-colors" style="color: var(--muted);">Expertise</a>
-        <a href="#projects" class="text-sm font-medium hover:text-[var(--accent)] transition-colors" style="color: var(--muted);">Projects</a>
-        <a href="#skills" class="text-sm font-medium hover:text-[var(--accent)] transition-colors" style="color: var(--muted);">Skills</a>
-        <a href="#qualifications" class="text-sm font-medium hover:text-[var(--accent)] transition-colors" style="color: var(--muted);">Qualifications</a>
-      </div>
-      
-      <button id="menu-toggle" class="md:hidden p-2 -mr-2" aria-label="Toggle menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-    </nav>
-    
-    <div id="mobile-menu" class="hidden md:hidden border-t border-[var(--border)] bg-[var(--bg)]">
-      <div class="px-6 py-4 flex flex-col gap-4">
-        <a href="#expertise" class="text-sm font-medium py-2" style="color: var(--muted);">Expertise</a>
-        <a href="#projects" class="text-sm font-medium py-2" style="color: var(--muted);">Projects</a>
-        <a href="#skills" class="text-sm font-medium py-2" style="color: var(--muted);">Skills</a>
-        <a href="#qualifications" class="text-sm font-medium py-2" style="color: var(--muted);">Qualifications</a>
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about reveal">
+    <div class="avatar" role="img" aria-label="Profile photo placeholder">YN</div>
+    <div>
+      <h2>About me</h2>
+      <p>I'm a web developer who started out tinkering with HTML in school and never stopped. I like turning messy problems into simple, well-built products.</p>
+      <p>When I'm not coding, I'm sketching interfaces, reading about typography, or exploring the city with a camera.</p>
+      <div class="stats">
+        <div><b data-count="5">0</b><span>Years of experience</span></div>
+        <div><b data-count="40">0</b><span>Projects shipped</span></div>
+        <div><b data-count="18">0</b><span>Happy clients</span></div>
       </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="relative min-h-[90vh] flex items-center pt-24 pb-16 overflow-hidden">
-      <div class="max-w-6xl mx-auto px-6 w-full">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
-          <div class="reveal">
-            <p class="text-sm font-medium tracking-wider uppercase mb-4" style="color: var(--accent);">
-              SAP Certified FICO Consultant
-            </p>
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-medium leading-tight mb-6" style="color: var(--fg);">
-              <em class="font-normal" style="color: var(--accent);"></em>
-            </h1>
-            <p class="text-lg mb-8 max-w-lg" style="color: var(--muted);">
-                  SAP Certified FICO Consultant specializing in SAP Finance (FI) with strong exposure across system upgrades, data migration, and AMS support projects. Strong hands-on experience in GL, AP, AR, Asset Accounting, Bank Accounting, Cost Center Accounting. Proven ability to handle end-to-end data migration, system decommissioning, interface dependency analysis, SAT/UAT/Regression testing, and stakeholder coordination in global delivery environments.
-            <div class="flex flex-wrap gap-4">
-              <a href="#projects" class="btn-primary px-6 py-3 rounded-lg text-sm font-medium inline-flex items-center gap-2">
-                View Projects
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </a>
-              <a href="#contact" class="btn-secondary px-6 py-3 rounded-lg text-sm font-medium">
-                Get in Touch
-              </a>
-            </div>
-            
-            <!-- Quick Stats -->
-            <div class="flex gap-8 mt-10 pt-8 border-t border-[var(--border)]">
-              <!-- <div>
-                <p class="font-display text-3xl font-medium" style="color: var(--fg);">3</p>
-                <p class="text-sm" style="color: var(--muted);">Projects Delivered</p>
-              </div> -->
-              <!-- <div>
-                <p class="font-display text-3xl font-medium" style="color: var(--fg);">12</p>
-                <p class="text-sm" style="color: var(--muted);">Countries</p>
-              </div> -->
-              <div>
-                <p class="font-display text-3xl font-medium" style="color: var(--fg);">4.5</p>
-                <p class="text-sm" style="color: var(--muted);">Years Experience</p>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Featured Project Card -->
-          <div class="relative reveal stagger-2">
-            <div class="absolute -top-8 -left-8 w-32 h-40 rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-lg animate-float opacity-60" style="animation-delay: 0s;"></div>
-            <div class="absolute -bottom-4 -right-4 w-28 h-36 rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-lg animate-float opacity-40" style="animation-delay: 1.5s;"></div>
-            
-            <div class="relative z-10 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xl overflow-hidden">
-              <div class="h-2" style="background: linear-gradient(90deg, var(--accent), var(--accent-light));"></div>
-              <div class="p-8">
-                <div class="flex items-center gap-2 mb-4">
-                  <span class="px-3 py-1 text-xs font-medium rounded-full" style="background: var(--bg-secondary); color: var(--accent);">
-                    Featured Project
-                  </span>
-                  <span class="px-3 py-1 text-xs font-medium rounded-full border border-[var(--border)]" style="color: var(--muted);">
-                    Data Migration
-                  </span>
-                </div>
-                <h3 class="font-display text-2xl font-medium mb-3" style="color: var(--fg);">
-                  Merger and Acquisition Integration
-                </h3>
-                <p class="text-sm mb-6" style="color: var(--muted);">
-                    Led FI data migration activities for critical FI objects (master and transactional data) as part of an ECC rollout after M&A integration initiative.
-                </p>
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium" style="background: var(--accent-light); color: white;">AP/AR</div>
-                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium" style="background: var(--accent); color: white;">GL</div>
-                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium" style="background: var(--accent-dark); color: white;">AM</div>
-                  </div>
-                  <!-- <span class="text-xs font-medium" style="color: var(--muted);">$4.2M Budge</span> -->
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap reveal">
+    <h2>Skills</h2>
+    <p class="lead">The tools I use most, and how comfortable I am with each.</p>
+    <div class="skills" id="skillList"></div>
+    <div class="tags" id="toolTags"></div>
+  </div>
+</section>
 
-    <!-- Expertise Section -->
-    <section id="expertise" class="py-24 relative">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="reveal mb-16">
-          <h2 class="font-display text-3xl sm:text-4xl font-medium mb-4" style="color: var(--fg);">
-            Core Expertise
-          </h2>
-          <p class="text-lg max-w-2xl" style="color: var(--muted);">
-            Deep specialization in SAP Finance and Controlling, with a focus on transformative implementations.
-          </p>
-        </div>
-        
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <article class="reveal stagger-1 card-hover rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden cursor-pointer">
-            <div class="p-6">
-              <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background: var(--bg-tertiary);">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
-                  <rect x="3" y="3" width="18" height="18" rx="2"/>
-                  <path d="M3 9h18M9 21V9"/>
-                </svg>
-              </div>
-              <h3 class="font-display text-xl font-medium mb-2" style="color: var(--fg);">
-                Financial Accounting (FI)
-              </h3>
-              <p class="text-sm mb-4" style="color: var(--muted);">
-                General Ledger, Accounts Payable, Accounts Receivable, Bank Accounting, Asset Accounting, and Tax configuration and optimization.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">GL</span>
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">AP/AR</span>
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">AA</span>
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">BL</span>
-              </div>
-            </div>
-          </article>
-          
-          <article class="reveal stagger-2 card-hover rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden cursor-pointer">
-            <div class="p-6">
-              <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background: var(--bg-tertiary);">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
-                  <path d="M12 20V10"/>
-                  <path d="M18 20V4"/>
-                  <path d="M6 20v-4"/>
-                </svg>
-              </div>
-              <h3 class="font-display text-xl font-medium mb-2" style="color: var(--fg);">
-                Controlling (CO)
-              </h3>
-              <p class="text-sm mb-4" style="color: var(--muted);">
-                Cost Center Accounting, Internal Orders, Cost Element Accounting, and the month-end close processing.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">CCA</span>
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">CEA</span>
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">Activity and Settlements</span>
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">Internal Order</span>
-              </div>
-            </div>
-          </article>
-          
-          <!-- <article class="reveal stagger-3 card-hover rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden cursor-pointer">
-            <div class="p-6">
-              <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background: var(--bg-tertiary);">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
-                  <circle cx="12" cy="12" r="10"/>
-                  <path d="M2 12h20"/>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                </svg>
-              </div>
-              <h3 class="font-display text-xl font-medium mb-2" style="color: var(--fg);">
-                Data Migration
-              </h3>
-              <p class="text-sm mb-4" style="color: var(--muted);">
-                Rollout Implementation, Data migration, Data Verification, and reconciliation.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">Data Mapping</span>
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">Cleansing</span>
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">Data Uploading</span>
-              </div>
-            </div>
-          </article> -->
-          
-          <article class="reveal stagger-1 card-hover rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden cursor-pointer">
-            <div class="p-6">
-              <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background: var(--bg-tertiary);">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                  <circle cx="9" cy="7" r="4"/>
-                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                </svg>
-              </div>
-              <h3 class="font-display text-xl font-medium mb-2" style="color: var(--fg);">
-                Cross-Module Integration and Reporting
-              </h3>
-              <p class="text-sm mb-4" style="color: var(--muted);">
-                Seamless integration with MM, SD, and CO modules ensures end-to-end process consistency and data integrity. Financial statement design and custom reports.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">MM-FI</span>
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">SD-FI</span>
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">C0-FI</span>
-              </div>
-            </div>
-          </article>
-          
-          <!-- <article class="reveal stagger-2 card-hover rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden cursor-pointer">
-            <div class="p-6">
-              <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background: var(--bg-tertiary);">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
-                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-                </svg>
-              </div>
-              <h3 class="font-display text-xl font-medium mb-2" style="color: var(--fg);">
-                Process Optimization
-              </h3>
-              <p class="text-sm mb-4" style="color: var(--muted);">
-                Finance process reengineering, close cycle acceleration, and automation through SAP tools and best practices.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">R2R</span>
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">P2P</span>
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">O2C</span>
-              </div>
-            </div>
-          </article>
-          
-          <article class="reveal stagger-3 card-hover rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden cursor-pointer">
-            <div class="p-6">
-              <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background: var(--bg-tertiary);">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
-                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                  <line x1="12" y1="22.08" x2="12" y2="12"/>
-                </svg>
-              </div>
-              <h3 class="font-display text-xl font-medium mb-2" style="color: var(--fg);">
-                Reporting & Analytics
-              </h3>
-              <p class="text-sm mb-4" style="color: var(--muted);">
-                Financial statement design, custom reports, SAP Query, and integration with BI/BW platforms.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">Fiori</span>
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">BW</span>
-                <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--muted);">S/4HANA</span>
-              </div>
-            </div>
-          </article> -->
-        </div>
-      </div>
-    </section>
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap reveal">
+    <h2>Projects</h2>
+    <p class="lead">A selection of recent work. Select a project to read more.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+    <div class="grid" id="projectGrid"></div>
+  </div>
+</section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-24 relative" style="background: var(--bg-secondary);">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="reveal mb-16 flex flex-col sm:items-end justify-between gap-4">
-          <div>
-            <h2 class="font-display text-3xl sm:text-4xl font-medium mb-4" style="color: var(--fg);">
-              Project Highlights
-            </h2>
-            <p class="text-lg max-w-xl" style="color: var(--muted);">
-              Key implementations and transformations across industries.
-            </p>
-          </div>
-          <!-- Mobile Fix: Added flex-wrap -->
-          <div class="flex gap-2 filter-container">
-            <button class="project-filter active px-4 py-2 rounded-lg text-sm font-medium transition-all" data-filter="all" style="background: var(--accent); color: white;">
-              All
-            </button>
-            <button class="project-filter px-4 py-2 rounded-lg text-sm font-medium transition-all" data-filter="s4hana" style="background: var(--bg); color: var(--muted);">
-              Rollout Implementation
-            </button>
-            <button class="project-filter px-4 py-2 rounded-lg text-sm font-medium transition-all" data-filter="rollout" style="background: var(--bg); color: var(--muted);">
-              SPS Upgrade
-            </button>
-            <button class="project-filter px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap" data-filter="optimization" style="background: var(--bg); color: var(--muted);">
-              Transition
-            </button>
-          </div>
-        </div>
-        
-        <div class="grid gap-8" id="projects-grid">
-          <!-- Project 1 -->
-          <article class="reveal project-item card-hover rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden grid md:grid-cols-2" data-category="s4hana">
-            <div class="h-48 md:h-auto relative" style="background: linear-gradient(135deg, #6B8E6B, #4A6B4A);">
-              <div class="absolute inset-0 flex items-center justify-center">
-                <div class="text-white/20 text-9xl font-display font-bold">01</div>
-              </div>
-              <div class="absolute bottom-4 left-4 flex gap-2 flex-wrap">
-                <span class="px-3 py-1 text-xs font-medium rounded-full bg-white/20 text-white">Manufacturing Hub</span>
-                <span class="px-3 py-1 text-xs font-medium rounded-full bg-white/20 text-white">Implementation</span>
-              </div>
-            </div>
-            <div class="p-8">
-              <div class="flex items-center gap-3 mb-4">
-                <span class="px-3 py-1 text-xs font-medium rounded-full" style="background: var(--bg-secondary); color: var(--accent);">
-                  Company Code Integration
-                </span>
-                <span class="text-xs" style="color: var(--muted);">2023 - 2024</span>
-              </div>
-              <h3 class="font-display text-2xl font-medium mb-3" style="color: var(--fg);">
-                Global Biotech Manufacturing Rollout
-              </h3>
-              <p class="text-sm mb-4" style="color: var(--muted);">
-                Led FI data migration activities for critical FI objects (master and transactional data) as part of an ECC rollout after M&A integration initiative. Performed data cleansing, transformation, reconciliation, and verification, reducing migration rework by 25%. Executed Mock Data Loads (MDLs) and Dress Rehearsals, preparing reconciliation reports to ensure 100% business sign-off. Authored Migration Concept Documents covering mapping logic, transformation rules, and migration strategy aligned with global finance standards.
-              </p>
-              <div class="grid grid-cols-3 gap-4 mb-6 p-4 rounded-lg" style="background: var(--bg-secondary);">
-                <div class="text-center">
-                  <p class="font-display text-lg font-medium" style="color: var(--fg);">4</p>
-                  <p class="text-xs" style="color: var(--muted);">Data Loads</p>
-                </div>
-                <div class="text-center">
-                  <p class="font-display text-lg font-medium" style="color: var(--fg);">1</p>
-                  <p class="text-xs" style="color: var(--muted);">Company Code</p>
-                </div>
-                <div class="text-center">
-                  <p class="font-display text-lg font-medium" style="color: var(--fg);">5</p>
-                  <p class="text-xs" style="color: var(--muted);">Finance Objects</p>
-                </div>
-              </div>
-              <!-- <a href="#" class="text-sm font-medium inline-flex items-center gap-1 transition-colors hover:gap-2" style="color: var(--accent);">
-                View case study
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </a> -->
-            </div>
-          </article>
-          
-          <!-- Project 2 -->
-          <article class="reveal stagger-1 project-item card-hover rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden grid md:grid-cols-2" data-category="rollout">
-            <div class="h-48 md:h-auto relative order-2 md:order-1" style="background: linear-gradient(135deg, #8B9A7D, #6B8E6B);">
-              <div class="absolute inset-0 flex items-center justify-center">
-                <div class="text-white/20 text-9xl font-display font-bold">02</div>
-              </div>
-              <div class="absolute bottom-4 left-4 flex gap-2 flex-wrap">
-                <span class="px-3 py-1 text-xs font-medium rounded-full bg-white/20 text-white">Commercial Clusters</span>
-                <span class="px-3 py-1 text-xs font-medium rounded-full bg-white/20 text-white">Upgrade</span>
-              </div>
-            </div>
-            <div class="p-8 order-1 md:order-2">
-              <div class="flex items-center gap-3 mb-4">
-                <span class="px-3 py-1 text-xs font-medium rounded-full" style="background: var(--bg-secondary); color: var(--accent);">
-                  SPS Upgrade
-                </span>
-                <span class="text-xs" style="color: var(--muted);">2025</span>
-              </div>
-              <h3 class="font-display text-2xl font-medium mb-3" style="color: var(--fg);">
-                Upgrade of Existing SAP Quality and Production System
-              </h3>
-              <p class="text-sm mb-4" style="color: var(--muted);">
-                  Primary point of contact for post-SPS upgrade support, assisting business users in executing test cases in HP ALM to validate system stability and business process functionality.
-              </p>
-              <div class="grid grid-cols-3 gap-4 mb-6 p-4 rounded-lg" style="background: var(--bg-secondary);">
-                <div class="text-center">
-                  <p class="font-display text-lg font-medium" style="color: var(--fg);">12</p>
-                  <p class="text-xs" style="color: var(--muted);">Company Codes</p>
-                </div>
-                <div class="text-center">
-                  <p class="font-display text-lg font-medium" style="color: var(--fg);">1</p>
-                  <p class="text-xs" style="color: var(--muted);">Region</p>
-                </div>
-                <div class="text-center">
-                  <p class="font-display text-lg font-medium" style="color: var(--fg);">4</p>
-                  <p class="text-xs" style="color: var(--muted);">Months</p>
-                </div>
-              </div>
-             <!-- <a href="#" class="text-sm font-medium inline-flex items-center gap-1 transition-colors hover:gap-2" style="color: var(--accent);">
-                View case study
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </a> -->
-            </div>
-          </article>
-          
-          <!-- Project 3 -->
-          <article class="reveal stagger-2 project-item card-hover rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden grid md:grid-cols-2" data-category="optimization">
-            <div class="h-48 md:h-auto relative" style="background: linear-gradient(135deg, #B8A890, #967D5A);">
-              <div class="absolute inset-0 flex items-center justify-center">
-                <div class="text-white/20 text-9xl font-display font-bold">03</div>
-              </div>
-              <div class="absolute bottom-4 left-4 flex gap-2 flex-wrap">
-                <span class="px-3 py-1 text-xs font-medium rounded-full bg-white/20 text-white">Commercial and Manufacturing</span>
-                <span class="px-3 py-1 text-xs font-medium rounded-full bg-white/20 text-white">Transition</span>
-              </div>
-            </div>
-            <div class="p-8">
-              <div class="flex items-center gap-3 mb-4">
-                <span class="px-3 py-1 text-xs font-medium rounded-full" style="background: var(--bg-secondary); color: var(--accent);">
-                  Company Code Deactivation
-                </span>
-                <span class="text-xs" style="color: var(--muted);">2025 - 2026</span>
-              </div>
-              <h3 class="font-display text-2xl font-medium mb-3" style="color: var(--fg);">
-                SAP ECC to S4HANA Transition
-              </h3>
-              <p class="text-sm mb-4" style="color: var(--muted);">
-                Acting as FICO SPOC for an ECC to S/4HANA transformation project, supporting company code deactivation and finance system readiness in the ECC environment before Go-Live. Coordinating with middleware, technical, and cross-functional teams to analyse and deactivate interfaces, background jobs, and ECC dependencies. Supporting financial impact assessment, data readiness, and validation activities during transition phases.
-              </p>
-              <div class="grid grid-cols-3 gap-4 mb-6 p-4 rounded-lg" style="background: var(--bg-secondary);">
-                <div class="text-center">
-                  <p class="font-display text-lg font-medium" style="color: var(--fg);">3</p>
-                  <p class="text-xs" style="color: var(--muted);">Company Code</p>
-                </div>
-                <div class="text-center">
-                  <p class="font-display text-lg font-medium" style="color: var(--fg);">2</p>
-                  <p class="text-xs" style="color: var(--muted);">Region</p>
-                </div>
-                <div class="text-center">
-                  <p class="font-display text-lg font-medium" style="color: var(--fg);">10</p>
-                  <p class="text-xs" style="color: var(--muted);">Months</p>
-                </div>
-              </div>
-              <!-- <a href="#" class="text-sm font-medium inline-flex items-center gap-1 transition-colors hover:gap-2" style="color: var(--accent);">
-                View case study
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </a> -->
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap reveal">
+    <h2>Experience</h2>
+    <p class="lead">Where I've worked and what I learned there.</p>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
 
-    <!-- Technical Proficiency Section (Unique Layout) -->
-    <section id="skills" class="py-24 relative">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="reveal mb-16">
-          <h2 class="font-display text-3xl sm:text-4xl font-medium mb-4" style="color: var(--fg);">
-            Technical Proficiency
-          </h2>
-          <!-- <p class="text-lg max-w-xl" style="color: var(--muted);">
-            SAP module expertise developed over 8+ years of consulting engagements.
-          </p> -->
-        </div>
-        
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="skills-container">
-          <!-- Rendered by JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Qualifications Section -->
-    <section id="qualifications" class="py-24 relative" style="background: var(--bg-secondary);">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="reveal mb-16">
-          <h2 class="font-display text-3xl sm:text-4xl font-medium mb-4" style="color: var(--fg);">
-            Qualifications
-          </h2>
-          <p class="text-lg max-w-xl" style="color: var(--muted);">
-            Professional certifications, academic background, and career progression.
-          </p>
-        </div>
-        
-        <div class="grid lg:grid-cols-3 gap-12">
-          <!-- Certifications -->
-          <div class="reveal">
-            <h3 class="font-display text-xl font-medium mb-6" style="color: var(--fg);">SAP Certifications</h3>
-            <div class="space-y-4" id="certifications-list">
-              <!-- Rendered by JS -->
-            </div>
-          </div>
-          
-          <!-- Career Timeline -->
-          <div class="reveal stagger-1">
-            <h3 class="font-display text-xl font-medium mb-6" style="color: var(--fg);">Career Timeline</h3>
-            <div class="relative" id="career-timeline">
-              <!-- Rendered by JS -->
-            </div>
-          </div>
-          
-          <!-- Education -->
-          <div class="reveal stagger-2">
-            <h3 class="font-display text-xl font-medium mb-6" style="color: var(--fg);">Education</h3>
-            <div class="relative" id="education-timeline">
-              <!-- Rendered by JS -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-24 relative">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="reveal rounded-3xl overflow-hidden relative">
-          <div class="absolute inset-0" style="background: linear-gradient(135deg, var(--accent-dark), var(--accent));"></div>
-          <div class="absolute inset-0 opacity-10">
-            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#grid)"/>
-            </svg>
-          </div>
-          
-          <div class="relative z-10 p-8 sm:p-12 lg:p-16 text-center">
-            <h2 class="font-display text-3xl sm:text-4xl font-medium mb-4 text-white">
-              Let's Discuss
-            </h2>
-            <p class="text-lg text-white/80 max-w-xl mx-auto mb-8">
-              Available for Implementation/Support/Testing projects from 30th April 2026.
-            </p>
-            
-            <!-- <form id="contact-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
-              <input 
-                type="email" 
-                placeholder="Enter your email" 
-                required
-                class="flex-1 px-5 py-3 rounded-lg text-sm bg-white/20 backdrop-blur-sm border border-white/30 text-white placeholder-white/60 focus:bg-white/30 transition-all"
-                aria-label="Email address"
-              >
-              <button 
-                type="submit" 
-                class="px-6 py-3 rounded-lg text-sm font-medium bg-white transition-all hover:bg-white/90"
-                style="color: var(--accent-dark);"
-              >
-                Get in Touch
-              </button>
-            </form>
-            
-            <div id="contact-success" class="hidden mt-4 text-white/80 text-sm">
-              Thank you! I'll respond within 24 hours.
-            </div> -->
-            
-            <div class="mt-10 flex flex-wrap justify-center gap-6">
-              <a href="mailto:kkumarnitish61@gmail.com" class="text-white/80 text-sm hover:text-white transition-colors flex items-center gap-2">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                  <polyline points="22,6 12,13 2,6"/>
-                </svg>
-                kkumarnitish61@gmail.com
-              </a>
-              <a href="https://www.linkedin.com/in/nitishkg/" class="text-white/80 text-sm hover:text-white transition-colors flex items-center gap-2">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                  <rect x="2" y="9" width="4" height="12"/>
-                  <circle cx="4" cy="4" r="2"/>
-                </svg>
-                LinkedIn
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="py-16 relative" style="background: var(--fg);">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="grid lg:grid-cols-2 gap-12 mb-12">
-        <div class="reveal">
-          <h3 class="font-display text-xl font-medium mb-6 text-white">My Philosophy</h3>
-          <blockquote class="text-white/70 italic leading-relaxed">
-            "Effective SAP consulting isn't just about technical configuration — it's about understanding the organisation behind the books, designing processes that business users will actually use, and building systems that grow with the organisation."
-          </blockquote>
-          <p class="mt-4 text-white/50 text-sm">— Nitish Gupta, SAP FICO Consultant</p>
-        </div>
-        
-        <div class="reveal stagger-2">
-          <h3 class="font-display text-xl font-medium mb-6 text-white">Quick Links</h3>
-          <div class="grid grid-cols-2 gap-4">
-            <a href="Nitish Kumar Gupta - SAP FICO Consultant Resume.pdf" class="text-white/70 text-sm hover:text-white transition-colors">Download Resume</a>
-            <!-- <a href="#" class="text-white/70 text-sm hover:text-white transition-colors">Client Testimonials</a>
-            <a href="#" class="text-white/70 text-sm hover:text-white transition-colors">Technical Blog</a>
-            <a href="#" class="text-white/70 text-sm hover:text-white transition-colors">Speaking Engagements</a> -->
-          </div>
-        </div>
-      </div>
-      
-      <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <p class="text-white/40 text-sm">
-          2026 Nitish Gupta. Crafted with precision.
-        </p>
-        <!-- <nav class="flex gap-6">
-          <a href="#" class="text-white/40 text-sm hover:text-white/60 transition-colors">Privacy</a>
-          <a href="#" class="text-white/40 text-sm hover:text-white/60 transition-colors">Terms</a>
-        </nav> -->
-      </div>
+<!-- TESTIMONIALS -->
+<section id="kind-words">
+  <div class="wrap reveal">
+    <h2>Kind words</h2>
+    <p class="lead">What clients and colleagues say.</p>
+    <div class="quotes">
+      <blockquote><p>Delivered ahead of schedule and the site loads instantly. Our bounce rate dropped within a month.</p><footer>Aarav Sen<span>Founder, Lantern Books</span></footer></blockquote>
+      <blockquote><p>Clear communication, thoughtful design decisions, and clean code our team could pick up immediately.</p><footer>Meera Das<span>Product Lead, Northwind</span></footer></blockquote>
+      <blockquote><p>One of the few developers who sweats accessibility. Our audit passed on the first try.</p><footer>Daniel Ortiz<span>CTO, Plantly</span></footer></blockquote>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <script>
-    // Data
-    const skills = [
-      { name: 'Financial Accounting (FI)', level: 5, subskills: ['General Ledger', 'AP/AR', 'Asset Accounting', 'Period-End Closing', 'Tax Configuration'] },
-      { name: 'Controlling (CO)', level: 3, subskills: ['Cost Center Accounting', 'Cost Element Accounting', 'Activity Types',' Assessments', 'Internal Orders'] },
-      { name: 'Projects', level: 5, subskills: ['Rollout Implementation', 'Transition', 'Upgrade'] },
-      { name: 'Integration Modules', level: 4, subskills: ['MM-FI Integration', 'SD-FI Integration', 'CO-FI Integration', 'SAP Concur'] },
-      { name: 'Technical Skills', level: 5, subskills: ['Interfaces', 'SHDB', 'Background Jobs', ' Configuration'] },
-      { name: 'Tools and Platforms', level: 3, subskills: ['SAP ERP', 'SAP ChaRM', 'Service Now', ' ALM', 'JIRA'] }
-    ];
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap contact reveal">
+    <div>
+      <h2>Let's work together</h2>
+      <p class="lead" style="margin-bottom:0">Have a project in mind or just want to say hello? Send a message and I'll reply within two working days.</p>
+      <ul>
+        <li>Email: <a href="mailto:you@example.com">you@example.com</a></li>
+        <li>GitHub: <a href="https://github.com/yourname" target="_blank" rel="noopener">github.com/yourname</a></li>
+        <li>LinkedIn: <a href="https://linkedin.com/in/yourname" target="_blank" rel="noopener">linkedin.com/in/yourname</a></li>
+      </ul>
+    </div>
+    <form id="contactForm" novalidate>
+      <label>Name<input id="name" name="name" autocomplete="name" required><span class="err" id="e-name"></span></label>
+      <label>Email<input id="email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></label>
+      <label>Message<textarea id="message" name="message" required></textarea><span class="err" id="e-message"></span></label>
+      <button class="btn primary" type="submit">Send message</button>
+      <p id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
 
-    const certifications = [
-      { name: 'SAP Certified Application Associate - Financial Accounting with SAP ERP', year: '2023', badge: 'C_TS4FI_2023' }
-    ];
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year"></span> Your Name. All rights reserved.</span>
+    <span>Built with HTML, CSS and JavaScript.</span>
+  </div>
+</footer>
 
-    const careerTimeline = [
-      { year: 'May 2026 - Present', role: 'SAP FICO Senior Associate', company: 'PwC India', highlight: '' },
-      { year: 'Aug 2025 - Apr 2026', role: 'SAP FICO Consultant ECC to S/4HANA Transition (FICO SPOC)', company: 'Accenture', highlight: 'Leading transformations' },
-      { year: 'Feb 2024 - Jul 2025', role: 'SAP AMS FICO Support Analyst', company: 'Accenture', highlight: 'Assisting and Enhancing Business' },
-      { year: 'Feb 2023 - Jan 2024', role: 'SAP FICO Consultant – Data Migration (M&A Integration)', company: 'Accenture', highlight: 'Expanding Business' },
-      { year: 'Oct 2021 - Jan 2023', role: 'SAP Auto Regression Tester', company: 'Accenture', highlight: 'Testing and Enhancement' }
-    ];
+<button class="icon-btn" id="toTop" aria-label="Back to top">↑</button>
 
-    const educationTimeline = [
-      { year: '2017 - 2021', degree: 'Bachelor of Engineering', school: 'Visvesvaraya Technological University (VTU)', focus: 'Computer Science and Engineering' },
-      { year: '2014 - 2026', degree: 'HSC', school: 'Jagat Mission Senior Secondary School', focus: 'Physics, Chemistry, Mathematics' },
-      { year: '2013 - 2014', degree: 'SSC', school: 'Jai Hind Public School', focus: 'SST, Maths, Science' }
-    ];
+<dialog id="modal" aria-labelledby="mTitle">
+  <div class="modal-body">
+    <h3 id="mTitle"></h3>
+    <p id="mDesc"></p>
+    <div class="tags" id="mTags" style="margin-top:0"></div>
+    <div class="modal-actions">
+      <a class="btn primary" id="mLive" target="_blank" rel="noopener">View live site</a>
+      <a class="btn ghost" id="mCode" target="_blank" rel="noopener">Source code</a>
+      <button class="btn ghost" id="mClose">Close</button>
+    </div>
+  </div>
+</dialog>
 
-    // DOM Ready
-    document.addEventListener('DOMContentLoaded', () => {
-      initBannerClose();
-      initMobileMenu();
-      initScrollReveal();
-      initProjectFilters();
-      initSkillCards();
-      initCertifications();
-      initTimeline('career-timeline', careerTimeline);
-      initTimeline('education-timeline', educationTimeline, true);
-      initContactForm();
-    });
+<script>
+/* ============ EDIT YOUR CONTENT HERE ============ */
+const CONFIG = {
+  email: "you@example.com",
+  roles: ["Front-end developer", "UI designer", "Problem solver"],
+  skills: [
+    ["HTML & CSS", 95], ["JavaScript", 90], ["React", 82],
+    ["Node.js", 70], ["UI design", 78], ["Accessibility", 88]
+  ],
+  tools: ["Git", "Figma", "Tailwind", "TypeScript", "PostgreSQL", "Vite", "Jest", "Docker"],
+  projects: [
+    { title: "Lantern Books", cat: "Web", color: "#2B4EFF", tags: ["HTML", "CSS", "JS"],
+      short: "Online bookstore with instant search.",
+      long: "A fast bookstore for an independent seller, with live search, wishlists and a checkout that works without JavaScript.",
+      live: "#", code: "#" },
+    { title: "Plantly", cat: "App", color: "#1F8A5B", tags: ["React", "Node"],
+      short: "Plant-care reminders and tracking.",
+      long: "A mobile-friendly web app that schedules watering and feeding reminders for houseplants, with push notifications.",
+      live: "#", code: "#" },
+    { title: "Northwind Dashboard", cat: "App", color: "#7A3FD1", tags: ["React", "Charts"],
+      short: "Analytics dashboard for a logistics team.",
+      long: "A real-time dashboard that turns shipment data into readable charts, with filters and CSV export.",
+      live: "#", code: "#" },
+    { title: "Atlas Brand Kit", cat: "Design", color: "#D1632F", tags: ["Figma", "Branding"],
+      short: "Visual identity for a travel startup.",
+      long: "Logo, colour system, typography and a component library delivered as a Figma kit and a coded style guide.",
+      live: "#", code: "#" },
+    { title: "Open Recipes API", cat: "Web", color: "#C23B6B", tags: ["Node", "REST"],
+      short: "Free public API for recipe data.",
+      long: "A documented REST API with search, pagination and rate limiting, used by community cooking apps.",
+      live: "#", code: "#" },
+    { title: "Haat Marketplace UI", cat: "Design", color: "#127C8A", tags: ["Figma", "UX"],
+      short: "Mobile UX for a local marketplace.",
+      long: "Research, wireframes and a tested prototype for a neighbourhood marketplace app.",
+      live: "#", code: "#" }
+  ],
+  jobs: [
+    ["2024 – Present", "Senior Front-end Developer, Northwind", "Lead the web platform team. Cut page load time by 45% and introduced an accessible component library."],
+    ["2022 – 2024", "Web Developer, Studio Lantern", "Built marketing sites and e-commerce stores for 20+ clients using modern JavaScript."],
+    ["2020 – 2022", "Junior Developer, Pixel Works", "Shipped features across React apps and learned code review, testing and teamwork."],
+    ["2016 – 2020", "B.Tech, Computer Science", "Graduated with honours. Final-year project on accessible web interfaces."]
+  ]
+};
+/* ================================================= */
 
-    // Banner Close Logic
-    function initBannerClose() {
-      const banner = document.getElementById('status-banner');
-      const closeBtn = document.getElementById('close-banner');
-      
-      if (closeBtn && banner) {
-        closeBtn.addEventListener('click', () => {
-          banner.classList.add('hidden');
-          document.body.classList.add('banner-closed');
-        });
-      }
-    }
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-    // Mobile Menu
-    function initMobileMenu() {
-      const toggle = document.getElementById('menu-toggle');
-      const menu = document.getElementById('mobile-menu');
-      
-      if (toggle && menu) {
-        toggle.addEventListener('click', () => {
-          menu.classList.toggle('hidden');
-        });
-      }
-    }
+/* Theme (remembers choice, falls back to system setting) */
+const root = document.documentElement, themeBtn = $("#themeBtn");
+function setTheme(t) {
+  root.dataset.theme = t;
+  themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
+  themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  try { localStorage.setItem("theme", t); } catch (e) {}
+}
+let saved; try { saved = localStorage.getItem("theme"); } catch (e) {}
+setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+themeBtn.onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
 
-    // Scroll Reveal
-    function initScrollReveal() {
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      
-      if (prefersReducedMotion) {
-        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-        return;
-      }
+/* Mobile menu */
+const menuBtn = $("#menuBtn"), links = $("#links");
+menuBtn.onclick = () => {
+  const open = links.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+};
+$$("#links a").forEach(a => a.onclick = () => { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); });
 
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+/* Typing effect */
+(function typing() {
+  const el = $("#typed"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { el.textContent = CONFIG.roles[0]; return; }
+  let r = 0, c = 0, del = false;
+  (function tick() {
+    const word = CONFIG.roles[r];
+    el.textContent = word.slice(0, c);
+    if (!del && c === word.length) { del = true; return setTimeout(tick, 1600); }
+    if (del && c === 0) { del = false; r = (r + 1) % CONFIG.roles.length; }
+    c += del ? -1 : 1;
+    setTimeout(tick, del ? 40 : 85);
+  })();
+})();
 
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    }
+/* Skills + tools */
+$("#skillList").innerHTML = CONFIG.skills.map(([n, v]) =>
+  `<div><div class="skill-top"><span>${n}</span><span>${v}%</span></div>
+   <div class="bar" role="progressbar" aria-valuenow="${v}" aria-valuemin="0" aria-valuemax="100" aria-label="${n}"><i data-w="${v}"></i></div></div>`).join("");
+$("#toolTags").innerHTML = CONFIG.tools.map(t => `<span class="tag">${t}</span>`).join("");
 
-    // Project Filters
-    function initProjectFilters() {
-      const filters = document.querySelectorAll('.project-filter');
-      const projects = document.querySelectorAll('.project-item');
-      
-      filters.forEach(filter => {
-        filter.addEventListener('click', () => {
-          filters.forEach(f => {
-            f.style.background = 'var(--bg)';
-            f.style.color = 'var(--muted)';
-          });
-          filter.style.background = 'var(--accent)';
-          filter.style.color = 'white';
-          
-          const category = filter.dataset.filter;
-          
-          projects.forEach(project => {
-            if (category === 'all' || project.dataset.category === category) {
-              project.style.display = 'grid';
-            } else {
-              project.style.display = 'none';
-            }
-          });
-        });
-      });
-    }
+/* Projects with filter + modal */
+const cats = ["All", ...new Set(CONFIG.projects.map(p => p.cat))];
+$("#filters").innerHTML = cats.map((c, i) => `<button class="chip" aria-pressed="${i === 0}" data-cat="${c}">${c}</button>`).join("");
+$("#projectGrid").innerHTML = CONFIG.projects.map((p, i) =>
+  `<button class="card" data-i="${i}" data-cat="${p.cat}" aria-label="Open project: ${p.title}">
+    <div class="thumb" style="background:${p.color}">${p.title.split(" ").map(w => w[0]).join("").slice(0, 2)}</div>
+    <div class="card-body"><h3>${p.title}</h3><p>${p.short}</p>
+    <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div></div>
+  </button>`).join("");
+$("#filters").onclick = e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  $$(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  $$(".card").forEach(c => c.classList.toggle("hidden", b.dataset.cat !== "All" && c.dataset.cat !== b.dataset.cat));
+};
+const modal = $("#modal");
+$("#projectGrid").onclick = e => {
+  const c = e.target.closest(".card"); if (!c) return;
+  const p = CONFIG.projects[c.dataset.i];
+  $("#mTitle").textContent = p.title; $("#mDesc").textContent = p.long;
+  $("#mTags").innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join("");
+  $("#mLive").href = p.live; $("#mCode").href = p.code;
+  modal.showModal();
+};
+$("#mClose").onclick = () => modal.close();
+modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
 
-    // Skill Cards (Unique Layout)
-    function initSkillCards() {
-      const container = document.getElementById('skills-container');
-      if (!container) return;
+/* Timeline */
+$("#timeline").innerHTML = CONFIG.jobs.map(([d, t, p]) =>
+  `<div class="job"><time>${d}</time><h3>${t}</h3><p>${p}</p></div>`).join("");
 
-      const levelLabels = ['', 'Foundational', 'Developing', 'Proficient', 'Advanced', 'Expert'];
-      
-      skills.forEach(skill => {
-        const card = document.createElement('div');
-        card.className = 'reveal card-hover rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 flex flex-col';
-        
-        // Create dots
-        let dotsHtml = '';
-        for(let i=1; i<=5; i++) {
-          dotsHtml += `<div class="skill-dot ${i <= skill.level ? 'active' : ''}"></div>`;
-        }
+/* Scroll reveal, skill bars, counters */
+function animateCount(el) {
+  const end = +el.dataset.count; let n = 0;
+  const step = Math.max(1, Math.ceil(end / 40));
+  const t = setInterval(() => { n = Math.min(end, n + step); el.textContent = n + "+"; if (n >= end) clearInterval(t); }, 30);
+}
+const io = new IntersectionObserver(entries => entries.forEach(en => {
+  if (!en.isIntersecting) return;
+  en.target.classList.add("in");
+  $$(".bar i", en.target).forEach(b => b.style.width = b.dataset.w + "%");
+  $$("[data-count]", en.target).forEach(animateCount);
+  io.unobserve(en.target);
+}), { threshold: .15 });
+$$(".reveal").forEach(el => io.observe(el));
 
-        card.innerHTML = `
-          <div class="flex justify-between items-start mb-4">
-            <h3 class="font-display text-lg font-medium" style="color: var(--fg);">${skill.name}</h3>
-            <span class="text-xs font-medium px-2 py-1 rounded" style="background: var(--bg-secondary); color: var(--accent);">
-              ${levelLabels[skill.level]}
-            </span>
-          </div>
-          
-          <div class="flex gap-1.5 mb-4">
-            ${dotsHtml}
-          </div>
-          
-          <div class="flex flex-wrap gap-2 mt-auto pt-2 border-t border-[var(--border)]">
-            ${skill.subskills.map(sub => `
-              <span class="text-xs px-2 py-1 rounded" style="background: var(--bg-tertiary); color: var(--fg-secondary);">${sub}</span>
-            `).join('')}
-          </div>
-        `;
-        
-        container.appendChild(card);
-      });
-      
-      // Re-trigger observer for new elements
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-      }, { threshold: 0.1 });
-      
-      container.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    }
+/* Scroll progress, active link, back-to-top */
+const secs = $$("main section[id]"), navLinks = $$("#links a"), toTop = $("#toTop");
+addEventListener("scroll", () => {
+  const h = document.documentElement;
+  $("#progress").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
+  toTop.classList.toggle("show", h.scrollTop > 600);
+  let cur = "";
+  secs.forEach(s => { if (h.scrollTop + 120 >= s.offsetTop) cur = s.id; });
+  navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+}, { passive: true });
+toTop.onclick = () => scrollTo({ top: 0 });
 
-    // Certifications
-    function initCertifications() {
-      const container = document.getElementById('certifications-list');
-      if (!container) return;
-      
-      certifications.forEach(cert => {
-        const card = document.createElement('div');
-        card.className = 'cert-badge flex items-center gap-4 p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] cursor-pointer';
-        
-        card.innerHTML = `
-          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--accent), var(--accent-light));">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
-              <circle cx="12" cy="8" r="6"/>
-              <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
-            </svg>
-          </div>
-          <div class="flex-1 min-w-0">
-            <p class="font-medium text-sm leading-tight" style="color: var(--fg);">${cert.name}</p>
-            <div class="flex items-center gap-2 mt-1">
-              <span class="text-xs font-mono px-2 py-0.5 rounded" style="background: var(--bg-secondary); color: var(--accent);">${cert.badge}</span>
-              <span class="text-xs" style="color: var(--muted);">${cert.year}</span>
-            </div>
-          </div>
-        `;
-        
-        container.appendChild(card);
-      });
-    }
+/* Contact form: validates, then opens the visitor's email app */
+$("#contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, v = k => f[k].value.trim();
+  const errs = {
+    name: v("name") ? "" : "Enter your name.",
+    email: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email")) ? "" : "Enter a valid email address.",
+    message: v("message").length >= 10 ? "" : "Write at least 10 characters."
+  };
+  Object.keys(errs).forEach(k => $("#e-" + k).textContent = errs[k]);
+  if (Object.values(errs).some(Boolean)) return;
+  const body = `${v("message")}\n\n– ${v("name")} (${v("email")})`;
+  location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Portfolio enquiry from " + v("name"))}&body=${encodeURIComponent(body)}`;
+  $("#formMsg").textContent = "Opening your email app. If nothing happens, write to " + CONFIG.email + ".";
+  f.reset();
+});
 
-    // Generic Timeline Renderer
-    function initTimeline(containerId, data, isEducation = false) {
-      const container = document.getElementById(containerId);
-      if (!container) return;
-      
-      const line = document.createElement('div');
-      line.className = 'absolute left-3 top-0 bottom-0 w-0.5';
-      line.style.background = 'var(--border)';
-      container.appendChild(line);
-      
-      data.forEach((item) => {
-        const entry = document.createElement('div');
-        entry.className = 'timeline-item relative pl-10 pb-8 last:pb-0';
-        
-        if (isEducation) {
-          entry.innerHTML = `
-            <div class="timeline-dot absolute left-0 w-6 h-6 rounded-full border-2 flex items-center justify-center" style="background: var(--bg); border-color: var(--accent);">
-              <div class="w-2 h-2 rounded-full" style="background: var(--accent);"></div>
-            </div>
-            <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)]">
-              <p class="text-xs font-medium mb-1" style="color: var(--accent);">${item.year}</p>
-              <p class="font-medium text-sm" style="color: var(--fg);">${item.degree}</p>
-              <p class="text-xs" style="color: var(--muted);">${item.school}</p>
-              <p class="text-xs mt-2 italic" style="color: var(--fg-secondary);">Focus: ${item.focus}</p>
-            </div>
-          `;
-        } else {
-          entry.innerHTML = `
-            <div class="timeline-dot absolute left-0 w-6 h-6 rounded-full border-2 flex items-center justify-center" style="background: var(--bg); border-color: var(--accent);">
-              <div class="w-2 h-2 rounded-full" style="background: var(--accent);"></div>
-            </div>
-            <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)]">
-              <p class="text-xs font-medium mb-1" style="color: var(--accent);">${item.year}</p>
-              <p class="font-medium text-sm" style="color: var(--fg);">${item.role}</p>
-              <p class="text-xs" style="color: var(--muted);">${item.company}</p>
-              <p class="text-xs mt-2 italic" style="color: var(--fg-secondary);">${item.highlight}</p>
-            </div>
-          `;
-        }
-        
-        container.appendChild(entry);
-      });
-    }
-
-    // Contact Form
-    function initContactForm() {
-      const form = document.getElementById('contact-form');
-      const success = document.getElementById('contact-success');
-      
-      if (form && success) {
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          form.style.display = 'none';
-          success.classList.remove('hidden');
-        });
-      }
-    }
-  </script>
+$("#year").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
